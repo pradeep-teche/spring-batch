@@ -1,5 +1,7 @@
 package com.learning.spring.batch.config;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.Step;
 import org.springframework.batch.core.StepContribution;
@@ -25,6 +27,7 @@ import jakarta.annotation.Nullable;
 @Configuration
 public class SampleJobConfig1 
 {
+	private static final Logger logger =  LoggerFactory.getLogger(SampleJobConfig1.class);
 	
 	@Bean
     Job firstJob(JobRepository jobRepository, PlatformTransactionManager transactionManager)
@@ -50,7 +53,7 @@ public class SampleJobConfig1
 			@Override
 			public @Nullable RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
 				
-				System.out.println("First Tasklet Completed..");
+				logger.info("First Tasklet Completed..");
 				return RepeatStatus.FINISHED;
 			}
 		};

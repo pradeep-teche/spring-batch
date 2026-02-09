@@ -1,5 +1,3 @@
-CREATE SCHEMA EMP;
-
 DROP TABLE IF EXISTS emp.employee;
 
 CREATE TABLE emp.employee (
